@@ -1,0 +1,27 @@
+1) Kiểm tra phiên bản NodeJS đã cài:
+node -v
+(không cần làm nếu chắc chắn đã cài)
+
+2)Tạo dự án Nextjs kết hợp với Shadcn và Tailwwind:
+npx shadcn@latest init
+và làm theo hướng dẫn
+
+3) các cự lý responsive:
+@media ( min-width: 576px) and (max-width: 767px)
+@media ( max-width: 575px)
+@media ( min-width: 768px) and (max-width: 991px) 
+@media ( min-width: 992px) and (max-width: 1200px)
+@media (min-height: 601px) and (max-height: 800px)
+
+4) Import font-awesome:
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faBolt,
+  faCloudRain,
+  faCloudShowersHeavy,
+  faSnowflake,
+  faSmog,
+  faSun,
+  faMoon,
+  faCloud
+} from '@fortawesome/free-solid-svg-icons';

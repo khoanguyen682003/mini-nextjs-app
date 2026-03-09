@@ -1,0 +1,562 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: rgb(249,249,249);
+  --foreground: oklch(0.147 0.004 49.25);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.147 0.004 49.25);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.147 0.004 49.25);
+  --primary: oklch(0.216 0.006 56.043);
+  --primary-foreground: oklch(0.985 0.001 106.423);
+  --secondary: oklch(0.97 0.001 106.424);
+  --secondary-foreground: oklch(0.216 0.006 56.043);
+  --muted: oklch(0.97 0.001 106.424);
+  --muted-foreground: oklch(0.553 0.013 58.071);
+  --accent: oklch(0.97 0.001 106.424);
+  --accent-foreground: oklch(0.216 0.006 56.043);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.923 0.003 48.717);
+  --input: oklch(0.923 0.003 48.717);
+  --ring: oklch(0.709 0.01 56.259);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0.001 106.423);
+  --sidebar-foreground: oklch(0.147 0.004 49.25);
+  --sidebar-primary: oklch(0.216 0.006 56.043);
+  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-accent: oklch(0.97 0.001 106.424);
+  --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
+  --sidebar-border: oklch(0.923 0.003 48.717);
+  --sidebar-ring: oklch(0.709 0.01 56.259);
+}
+
+.dark {
+  --background: oklch(0.147 0.004 49.25);
+  --foreground: oklch(0.985 0.001 106.423);
+  --card: oklch(0.216 0.006 56.043);
+  --card-foreground: oklch(0.985 0.001 106.423);
+  --popover: oklch(0.216 0.006 56.043);
+  --popover-foreground: oklch(0.985 0.001 106.423);
+  --primary: oklch(0.923 0.003 48.717);
+  --primary-foreground: oklch(0.216 0.006 56.043);
+  --secondary: oklch(0.268 0.007 34.298);
+  --secondary-foreground: oklch(0.985 0.001 106.423);
+  --muted: oklch(0.268 0.007 34.298);
+  --muted-foreground: oklch(0.709 0.01 56.259);
+  --accent: oklch(0.268 0.007 34.298);
+  --accent-foreground: oklch(0.985 0.001 106.423);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.553 0.013 58.071);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.216 0.006 56.043);
+  --sidebar-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-accent: oklch(0.268 0.007 34.298);
+  --sidebar-accent-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.553 0.013 58.071);
+}
+
+button {
+  background: linear-gradient(to right, #4647EB, #F5731C);
+  padding:0.5em;
+  text-align:center;
+  border-radius:10px;
+  color:white;
+  margin-bottom:0em
+}
+
+label {
+  background:none;
+  color: black;
+}
+section {
+  margin-left:5%
+}
+#table {
+  background:none
+}
+#navigation {
+  margin-top: 1%;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@media ( max-width: 576px) {
+  #header {
+    flex-wrap: wrap; /* Cho phép xuống dòng */
+    align-items: center;
+    width:18.6em;
+  }
+
+  #header h1 {
+    font-size:large;
+    white-space: nowrap; /* Giữ nguyên 1 dòng */
+    margin-left: -0.5rem;
+    margin-top:-21%;
+    margin-right:-0%;
+    flex-shrink: 0; /* Không co lại khiến chữ xuống dòng */
+  }
+  #header svg {
+    margin-left: -7%;
+    margin-top: -20%;
+    margin-right:3%;
+    width:2em;
+  }
+  #header input {
+    margin-top:7%;
+    margin-left:-30%;
+    width:13em
+  }
+  #create {
+    margin-top: -40%;
+    height:1.5em;
+    margin-left:55%;
+  }
+  #create p {
+    font-size: small
+  }
+  span {
+    margin-top:-40%;
+    margin-left:95%;
+    width:1.5em;
+    height:1.5em
+  }
+  body {
+    flex-wrap:wrap;
+    font-size:larger
+  }
+  nav {
+    margin-left:0%;
+  }
+    /* NAV: dùng max-height + overflow để có thể thu/gọn */
+
+  nav #nav h1 {
+    font-size:x-large
+  }
+  #radix-_R_apklrlbH1_ {
+    font-size:large;
+  }
+
+  /* #table giữ cùng width, bỏ height cố định; nếu cần giới hạn nội dung, dùng max-height */
+  #table {
+    width: 22em;
+    height: 25em;
+    overflow: hidden;
+  }
+
+  /* SECTION: bỏ margin-top cứng để phần content có thể chạy lên/xuống theo chiều cao nav */
+  section {
+    margin-top: 4%;
+    transition: margin-top 0.35s ease;
+  }
+  #found {
+    font-size:larger;
+    margin-top:2%
+  }
+  #card {
+    width:19em;
+    margin-left:-5%;
+  }
+  #subject {
+    width:5em;
+    margin-top:0%;
+    margin-left:-0%
+  }
+  #level {
+    font-size:large;
+    margin-top:0%;
+    margin-left:-5%;
+    width:5em
+  }
+  #lesson {
+    font-size:large;
+    margin-top:0%
+  }
+  #describe {
+    font-size:large;
+  }
+  #button {
+    margin-top:-5%;
+  }
+  #navigation {
+    margin-left:-7%
+  }
+}
+@media (min-width: 577px) and (max-width: 711px) {
+  #header {
+    flex-wrap: wrap; /* Cho phép xuống dòng */
+    align-items: center;
+    width:19em;
+  }
+
+  #header h1 {
+    font-size:larger;
+    white-space: nowrap; /* Giữ nguyên 1 dòng */
+    margin-left: -1rem;
+    margin-top:-15.5%;
+    margin-right:-30%;
+    flex-shrink: 0; /* Không co lại khiến chữ xuống dòng */
+  }
+  #header svg {
+    margin-left: -7%;
+    margin-top: -15.5%;
+    width:3em;
+  }
+  #header input {
+    margin-top:15%;
+    margin-left:-1%;
+    width:10em
+  }
+  #create {
+    margin-top: -35%;
+    height:1.5em;
+    margin-left:53%;
+  }
+  #create p {
+    font-size: x-large
+  }
+  span {
+    margin-top:-35%;
+    margin-left:88%;
+    width:2em;
+    height:2em
+  }
+  body {
+    flex-wrap:wrap;
+    font-size:xx-large
+  }
+  nav {
+    margin-left:0%;
+    width:19em;
+  }
+    /* NAV: dùng max-height + overflow để có thể thu/gọn */
+
+  nav #nav h1 {
+    font-size:x-large
+  }
+  #radix-_R_apklrlbH1_ {
+    font-size:x-large;
+  }
+
+  /* #table giữ cùng width, bỏ height cố định; nếu cần giới hạn nội dung, dùng max-height */
+  #table {
+    width: 20em;
+    height: 21em;
+    overflow: hidden;
+  }
+  #checkicon {
+    margin-left:-45%;
+  }
+  /* SECTION: bỏ margin-top cứng để phần content có thể chạy lên/xuống theo chiều cao nav */
+  section {
+    margin-top: 4%;
+    transition: margin-top 0.35s ease;
+  }
+  #found {
+    font-size:larger;
+    margin-top:2%
+  }
+  #card {
+    width:19em;
+    margin-left:-5%;
+  }
+  #subject {
+    font-size:larger;
+    width:5em;
+    margin-top:0%;
+    margin-left:-0%
+  }
+  #level {
+    font-size:larger;
+    margin-top:0%;
+    margin-left:-5%;
+    width:5em
+  }
+  #lesson {
+    font-size:larger;
+    margin-top:0%
+  }
+  #describe {
+    font-size:xx-large;
+  }
+  #button {
+    margin-top:-5%;
+  }
+  #navigation {
+    margin-left:-7%;
+    font-size:xx-large;
+  }
+}
+
+@media (min-width: 712px) and (max-width: 768px) {
+  #header {
+    flex-wrap: wrap; /* Cho phép xuống dòng */
+    align-items: center;
+    width:20em;
+  }
+
+  #header h1 {
+    font-size:larger;
+    white-space: nowrap; /* Giữ nguyên 1 dòng */
+    margin-left: -1rem;
+    margin-top:-15.5%;
+    margin-right:-30%;
+    flex-shrink: 0; /* Không co lại khiến chữ xuống dòng */
+  }
+  #header svg {
+    margin-left: -7%;
+    margin-top: -15.5%;
+    width:3em;
+  }
+  #header input {
+    margin-top:15%;
+    margin-left:-1%;
+    width:10em
+  }
+  #create {
+    margin-top: -35%;
+    height:1.5em;
+    margin-left:55%;
+  }
+  #create p {
+    font-size: x-large
+  }
+  span {
+    margin-top:-35%;
+    margin-left:88%;
+    width:2em;
+    height:2em
+  }
+  body {
+    flex-wrap:wrap;
+    font-size:xx-large
+  }
+  nav {
+    margin-left:0%;
+    width:20em;
+  }
+    /* NAV: dùng max-height + overflow để có thể thu/gọn */
+
+  nav #nav h1 {
+    font-size:x-large
+  }
+  #radix-_R_apklrlbH1_ {
+    font-size:x-large;
+  }
+
+  /* #table giữ cùng width, bỏ height cố định; nếu cần giới hạn nội dung, dùng max-height */
+  #table {
+    width: 22em;
+    height: 20em;
+    overflow: hidden;
+  }
+
+  /* SECTION: bỏ margin-top cứng để phần content có thể chạy lên/xuống theo chiều cao nav */
+  section {
+    margin-top: 4%;
+    transition: margin-top 0.35s ease;
+  }
+  #found {
+    font-size:larger;
+    margin-top:2%
+  }
+  #card {
+    width:20em;
+    margin-left:-5%;
+  }
+  #subject {
+    font-size:larger;
+    width:5em;
+    margin-top:0%;
+    margin-left:-0%
+  }
+  #level {
+    font-size:larger;
+    margin-top:0%;
+    margin-left:-5%;
+    width:5em
+  }
+  #lesson {
+    font-size:larger;
+    margin-top:0%
+  }
+  #describe {
+    font-size:xx-large;
+  }
+  #button {
+    margin-top:-5%;
+  }
+  #navigation {
+    margin-left:-7%;
+    font-size:xx-large;
+  }
+}
+
+@media ( min-width: 769px) and (max-width: 992px) {
+  #header {
+    flex-wrap: wrap; /* Cho phép xuống dòng */
+    align-items: center;
+    width:20em;
+  }
+
+  #header h1 {
+    font-size:larger;
+    white-space: nowrap; /* Giữ nguyên 1 dòng */
+    margin-left: -1rem;
+    margin-top:-15.5%;
+    margin-right:-30%;
+    flex-shrink: 0; /* Không co lại khiến chữ xuống dòng */
+  }
+  #header svg {
+    margin-left: -7%;
+    margin-top: -15.5%;
+    width:3em;
+  }
+  #header input {
+    margin-top:15%;
+    margin-left:-1%;
+    width:10em
+  }
+  #create {
+    margin-top: -35%;
+    height:1.5em;
+    margin-left:55%;
+  }
+  #create p {
+    font-size: x-large
+  }
+  span {
+    margin-top:-35%;
+    margin-left:88%;
+    width:2em;
+    height:2em
+  }
+  body {
+    flex-wrap:wrap;
+    font-size:xx-large
+  }
+  nav {
+    margin-left:0%;
+    width:20em;
+  }
+    /* NAV: dùng max-height + overflow để có thể thu/gọn */
+
+  nav #nav h1 {
+    font-size:x-large
+  }
+  #radix-_R_apklrlbH1_ {
+    font-size:x-large;
+  }
+
+  /* #table giữ cùng width, bỏ height cố định; nếu cần giới hạn nội dung, dùng max-height */
+  #table {
+    width: 22em;
+    height: 20em;
+    overflow: hidden;
+  }
+
+  /* SECTION: bỏ margin-top cứng để phần content có thể chạy lên/xuống theo chiều cao nav */
+  section {
+    margin-top: 4%;
+    transition: margin-top 0.35s ease;
+  }
+  #found {
+    font-size:larger;
+    margin-top:2%
+  }
+  #card {
+    width:20em;
+    margin-left:-5%;
+  }
+  #subject {
+    font-size:larger;
+    width:5em;
+    margin-top:0%;
+    margin-left:-0%
+  }
+  #level {
+    font-size:larger;
+    margin-top:0%;
+    margin-left:-5%;
+    width:5em
+  }
+  #lesson {
+    font-size:larger;
+    margin-top:0%
+  }
+  #describe {
+    font-size:xx-large;
+  }
+  #button {
+    margin-top:-5%;
+  }
+  #navigation {
+    margin-left:-7%;
+    font-size:xx-large;
+  }
+}
+@media ( min-width: 993px) and (max-width: 1200px) {}
+@media ( min-width: 1201px){}

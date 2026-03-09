@@ -1,0 +1,612 @@
+.page {
+  --gray-rgb: 0, 0, 0;
+  --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
+  --gray-alpha-100: rgba(var(--gray-rgb), 0.05);
+
+  --button-primary-hover: #383838;
+  --button-secondary-hover: #f2f2f2;
+
+  display: grid;
+  grid-template-rows: 20px 1fr 20px;
+  align-items: center;
+  justify-items: center;
+  min-height: 100svh;
+  padding: 80px;
+  gap: 64px;
+  font-family: var(--font-geist-sans);
+}
+
+/* Vùng day-light (toggle + icons) */
+#color-code {
+  font-size: xx-large;
+}
+
+#day-light {
+  align-items: center;
+  width: 150%;
+  margin-top: 1%;
+  margin-left: 75%;
+  font-size: xx-large;
+  display: flex;
+}
+
+#day-light #p-contrast {
+  margin-left: 0.5%;
+  margin-right: 0.5%;
+}
+
+#day-light #contrast {
+  width: 50%;
+  margin-left: 41%;
+}
+
+/* Switch */
+#day-light .switch {
+  position: relative;
+  display: block;
+  width: 50px;
+  height: 28px;
+  margin-top: -0.2%;
+}
+
+#day-light .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+#day-light .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #aaa;
+  transition: .4s;
+  border-radius: 20px;
+}
+
+#day-light .slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: .4s;
+}
+
+/* Button nhỏ */
+#day-light .my-button {
+  background: transparent;
+  border: 1px solid white;
+  border-radius: 5px;
+  padding: 0;
+  line-height: 1;
+  width: 1em; 
+  height: 1em;
+  margin-left: 0.5em;
+  font-size: 1.2em;
+  cursor: pointer;
+}
+
+#day-light .my-button p {
+  margin: 0;
+  padding: 10%;
+}
+
+/* Khi bật (tối) */
+#day-light input:checked + .slider {
+  background-color: #2196F3;
+}
+
+#day-light input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Khi bật sang light (mặt trời) thì border #my-button màu đen */
+body.contrast-light #day-light .my-button {
+  border: 1px solid #000000 !important;
+}
+
+:root {
+  --custom-bg: #ffffff; /* mặc định (trắng) — thay đổi khi chọn màu */
+}
+
+/* Icon đổi màu theo theme */
+body.contrast-dark #day-light svg { stroke: #fff !important; fill: none; }
+body.contrast-light #day-light svg { stroke: #000 !important; fill: none; }
+
+/* -------- Scroll & Body -------- */
+#body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 2%;
+  margin-top: 2%;
+}
+
+#body::-webkit-scrollbar {
+  width: 8px;
+}
+
+#body::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 8px;
+}
+
+#body::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+  border: 2px solid #fafafa;
+}
+
+#body::-webkit-scrollbar-thumb:hover {
+  background: black;
+}
+
+/* -------- Content -------- */
+#content {
+  color: black;
+  padding: 1%;
+  width: 90%;
+  border-radius: 10px;
+  margin-top: 1%;
+  justify-self: center;
+  height: 32em;
+  background: #fafafa;
+  font-size: large;
+  box-shadow: 0 0 25px rgb(0, 0, 0);
+  display: flex;
+  flex-direction: column;
+}
+
+#content #header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 0%;
+  margin-left: -1%;
+  padding-bottom: 1%;
+  margin-bottom: -1%;
+  border-bottom: 0.5px solid rgb(188, 188, 188);
+  border-radius: 10px;
+  width: 102%;
+  position: sticky;
+  background: #ffffff;
+  z-index: 100;
+  line-height: 1.2;
+}
+
+#content::-webkit-scrollbar {
+  width: 8px;
+}
+
+#content::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 8px;
+}
+
+#content::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+  border: 2px solid #fafafa;
+}
+
+#content::-webkit-scrollbar-thumb:hover {
+  background: black;
+}
+
+#header h1 {
+  margin-left: 5%;
+}
+
+/* -------- Modal -------- */
+.modal-container-body {
+  padding: 24px 32px 51px;
+  overflow-y: auto;
+}
+
+.modal-container-body-rtf span,
+.modal-container-body-rtf p,
+.modal-container-body-rtf ol {
+  padding-top: 2%;
+  line-height: 150%;
+}
+
+ol {
+  padding-left: 2%;
+}
+
+#close {
+  margin-top: -3%;
+  margin-left: 95%;
+  background: none;
+  border: none;
+  color: black;
+  font-size: xx-small;
+}
+
+/* -------- Footer -------- */
+#footer {
+  border-top: 0.5px solid rgb(188, 188, 188);
+  margin-left: -1%;
+  width: 102%;
+  border-radius: 10px;
+  position: sticky;
+}
+
+#footer #decline,
+#footer #accept {
+  padding:  1%;
+  border-radius: 10px;
+  font-size: larger;
+  font-weight: bolder;
+}
+
+#decline {
+  color: black;
+  background: none;
+  border: #000000;
+  margin-left: 82%;
+  margin-top: 1%;
+}
+
+#accept {
+  background-color: #750550;
+}
+
+/* -------- Responsive & Dark Scheme -------- */
+@media (prefers-color-scheme: dark) {
+  .page {
+    --gray-rgb: 255, 255, 255;
+    --gray-alpha-200: rgba(var(--gray-rgb), 0.145);
+    --gray-alpha-100: rgba(var(--gray-rgb), 0.06);
+    --button-primary-hover: #ccc;
+    --button-secondary-hover: #1a1a1a;
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  grid-row-start: 2;
+}
+
+.main ol {
+  font-family: var(--font-geist-mono);
+  padding-left: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  list-style-position: inside;
+}
+
+.main li:not(:last-of-type) {
+  margin-bottom: 8px;
+}
+
+.main code {
+  font-family: inherit;
+  background: var(--gray-alpha-100);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.ctas {
+  display: flex;
+  gap: 10px;
+}
+
+.ctas a {
+  appearance: none;
+  border-radius: 128px;
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+a.primary {
+  background: var(--foreground);
+  color: var(--background);
+  gap: 8px;
+}
+
+a.secondary {
+  border-color: var(--gray-alpha-200);
+  min-width: 158px;
+}
+
+.footer {
+  grid-row-start: 3;
+  display: flex;
+  gap: 24px;
+}
+
+.footer a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer img {
+  flex-shrink: 0;
+}
+
+@media ( min-width: 576px) and (max-width: 711px) {
+  #day-light {
+    margin-left: 50%;
+  }
+  #p-contrast  {
+    font-size: xx-large;
+    margin-top: 0%;
+  }
+  #header {
+  }
+  #header h1 {
+    font-size: xx-large;
+    margin-top: 0em;
+    margin-bottom: 0em;
+  }
+  #close {
+    margin-left: 17%;
+    margin-top: 2%;
+  }
+  #content {
+    margin-top: 1%;
+    padding: 3%;
+    font-size: 160%;
+  }
+  #decline {
+    margin-left: 45%;
+    margin-right: -10%;
+  }
+  #footer {    
+  }
+  #accept {
+    margin-left: 8%;
+  }
+  span,p, ol li {
+    font-weight: bold;
+  }
+  p {
+    padding: 0.4em;
+  }
+}
+@media ( max-width: 320px) {
+  #day-light {
+    margin-left: 20%;
+  }
+  #header {
+  }
+  #header h1 {
+    font-size: large;
+    margin-top: 0em;
+    margin-bottom: 0em;
+  }
+  #close {
+    margin-left: 9%;
+    margin-top: 2%;
+  }
+  #content {
+    padding: 3%;
+    font-size: 110%;
+  }
+  #decline {
+    margin-left: 30%;
+  }
+  #footer {    
+  }
+  #accept {
+    margin-left: 0%;
+  }
+  p {
+    padding: 0.4em;
+  }
+}
+@media ( min-width: 321px) and ( max-width: 411px) {
+  #day-light {
+    margin-left: 30%;
+  }
+  #header {
+  }
+  #header h1 {
+    font-size: large;
+    margin-top: 0em;
+    margin-bottom: 0em;
+  }
+  #close {
+    margin-left: 16%;
+    margin-top: 2%;
+  }
+  #content {
+    padding: 3%;
+    font-size: 110%;
+    
+  }
+  #decline {
+    margin-left: 35%;
+  }
+  #footer {    
+  }
+  #accept {
+    margin-left: -1%;
+  }
+  span,p, ol li {
+    font-weight: bold;
+  }
+  p {
+    padding: 0.4em;
+  }
+}
+@media ( min-width: 412px) and ( max-width: 575px) {
+  #day-light {
+    margin-left: 30%;
+  }
+  #header {
+  }
+  #header h1 {
+    font-size: large;
+    margin-top: 0em;
+    margin-bottom: 0em;
+  }
+  #close {
+    margin-left: 27%;
+    margin-top: 2%;
+  }
+  #content {
+    padding: 3%;
+    font-size: 130%;
+    
+  }
+  #decline {
+    margin-left: 35%;
+  }
+  #footer {    
+  }
+  #accept {
+    margin-left: -1%;
+  }
+  span,p, ol li {
+    font-weight: bold;
+  }
+  p {
+    padding: 0.4em;
+  }
+}
+@media ( min-width: 712px) and (max-width: 768px) {
+  body {
+    min-height: 70em;
+  }
+  #day-light {
+    margin-left: 50%;
+  }
+  #p-contrast p {
+    font-size: xx-large;
+  }
+  #header {
+  }
+  #header h1 {
+    font-size: xx-large;
+    margin-top: 0em;
+    margin-bottom: 0em;
+  }
+  #close {
+    margin-left: 33%;
+    margin-top: 1%;
+  }
+  #content {
+    margin-top: 1%;
+    padding: 3%;
+    font-size: 200%;
+  }
+  #decline {
+    margin-left: 51%;
+    margin-right: -10%;
+  }
+  #footer {    
+  }
+  #accept {
+    margin-left: 10%;
+  }
+  span,p, ol li {
+    font-size: xx-large;
+  }
+  p {
+    padding: 0.4em;
+  }
+}
+ @media ( min-width: 769px) and (max-width: 991px) {
+  body {
+    min-height: 80em;
+  }
+  #day-light {
+    margin-left: 60%;
+  }
+  #p-contrast p {
+    font-size: xx-large;
+  }
+  #header {
+  }
+  #header h1 {
+    font-size: xx-large;
+    margin-top: 0em;
+    margin-bottom: 0em;
+  }
+  #close {
+    margin-left: 39%;
+    margin-top: 0%;
+  }
+  #content {
+    margin-top: 1%;
+    padding: 3%;
+    font-size: 220%;
+  }
+  #decline {
+    margin-left: 55%;
+  }
+  #footer {    
+  }
+  #accept {
+    margin-left: 1%;
+  }
+  span,p, ol li {
+    font-size: xx-large;
+  }
+  p {
+    padding: 0.4em;
+  }
+ }
+@media ( min-width: 992px) and (max-width: 1200px) {
+  body {
+    min-height: 80em;
+  }
+  #day-light {
+    margin-left: 60%;
+  }
+  #p-contrast p {
+    font-size: xx-large;
+  }
+  #header {
+  }
+  #header h1 {
+    font-size: xx-large;
+    margin-top: 0em;
+    margin-bottom: 0em;
+  }
+  #close {
+    margin-left: 39%;
+    margin-top: 0%;
+  }
+  #content {
+    margin-top: 1%;
+    padding: 3%;
+    font-size: 220%;
+  }
+  #decline {
+    margin-left: 55%;
+  }
+  #footer {    
+  }
+  #accept {
+    margin-left: 1%;
+  }
+  span,p, ol li {
+    font-size: xx-large;
+  }
+  p {
+    padding: 0.4em;
+  }
+}
+/*@media (min-height: 601px) and (max-height: 800px) */
